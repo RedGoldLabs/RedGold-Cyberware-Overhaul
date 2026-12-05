@@ -1,0 +1,13 @@
+# Build output: release zips are attached to GitHub Releases, not committed
+dist/
+snapshots/
+
+# Per-user runtime files written by the mod
+settings.txt
+*.log
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
