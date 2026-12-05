@@ -1,0 +1,173 @@
+[size=6][b][color=#c0392b]RedGold[/color] [color=#d4ac0d]Cyberware Overhaul[/color][/b][/size]
+[size=3][i]Cyberware bonus stats that are worth upgrading for.[/i][/size]
+
+[b]Version 1.2.0[/b] · Cyberpunk 2077 [b]2.5[/b] · Fully configurable in game ([i]Settings → Mods → RedGold Cyberware[/i])
+
+[line]
+
+[size=5][b]What it does[/b][/size]
+
+Every implant carries a hidden [i]stats shard[/i] that holds its bonus stats. In vanilla those bonuses are tiny (often +1–2%), they barely grow between tiers, and the upgrade choices rarely change. RedGold Cyberware Overhaul fixes that:
+
+[list]
+[*][b]Bonus values that matter.[/b] Every bonus stat is recalibrated by category, so a Legendary implant gives about [b]+23 Health[/b], [b]+3.3% crit chance[/b] or [b]+8% damage[/b] instead of +2.9 / +0.6% / +2%. Lower tiers get a smaller share, so every upgrade is a visible step up.
+[*][b]Your build matters.[/b] Each implant's bonuses grow with the attribute that implant is attuned to (Body, Reflexes, Tech, Intelligence or Cool).
+[*][b]More variety.[/b] Every tier can roll any of the 36 cyberware bonus stats, and upgrade choices lean toward your two highest attributes.
+[*][b]Fresh choices.[/b] Upgrade choices re-roll every time you open the upgrade screen, and you can pay eddies to reroll them on the spot (press [b]R[/b]).
+[*][b]Rolls that keep growing.[/b] Keeping your rolled stat on upgrade re-rolls it upward, never lower.
+[*][b]Factory implants join in.[/b] Implants with fixed factory bonuses can switch to random stats without the Chipware Connoisseur perk.
+[*][b]Honest tooltips.[/b] Implant tooltips and ripperdoc upgrade choices show the real modded values.
+[*][b]Bug fix included.[/b] Some implant bonuses never reach your character in vanilla. Stealth Hit Damage is the known case. RedGold detects this and applies them.
+[/list]
+
+Everything is applied live and can be tuned or switched off. RedGold never lowers a bonus below its vanilla value, and it never edits game files.
+
+[line]
+
+[size=5][b]Requirements[/b][/size]
+
+[list]
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/107]Cyber Engine Tweaks[/url]
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/2380]RED4ext[/url]
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/1511]redscript[/url]: use [b]0.5.x[/b] for now. redscript 1.0.x currently breaks Codeware 1.21.6, and that is not RedGold's fault.
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/3518]Native Settings UI[/url] [i](optional, recommended)[/i]: gives you the settings page. Without it, RedGold runs on its defaults.
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/7780]Codeware[/url] [i](optional, recommended)[/i]: enables the [b]R[/b] reroll key. Without it, reroll with a CET hotkey instead (see FAQ).
+[/list]
+
+TweakXL and ArchiveXL are [b]not[/b] required.
+
+[b]Built and tested with:[/b] game 2.5 (3.0.88), CET 1.38.1, RED4ext 1.31.1, redscript 0.5.32, Codeware 1.21.6, Native Settings UI 1.97.
+
+[line]
+
+[size=5][b]Pairs well with[/b][/size]
+
+[list]
+[*][b]The 2.5 Glamdoc hand-cyberware customization[/b] (base game). It is cosmetic, and RedGold works alongside it.
+[*][b]Mods that add new implants[/b], as long as those implants use the game's standard stats-shard slot: RedGold scales them automatically. Implants without a stats shard are left untouched.
+[/list]
+
+[line]
+
+[size=5][b]Incompatible / overlapping mods[/b][/size]
+
+The mods below change the same cyberware bonus rolls or reroll flow. Use [b]one[/b] of them, not RedGold and them together. We have not tested any of them together with RedGold. The overlap is based on what each mod page says it does.
+
+[list]
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/12343]Nexus 12343[/url]: lets you pick which modifiers appear during upgrades, and sets every modifier to its maximum value. Stacking it with RedGold's calibration makes values far stronger than intended, and its own modifier lists can override RedGold's bigger stat pool.
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/14198]Nexus 14198[/url]: unlimited rerolls of Chipware Connoisseur bonus stats, even at Legendary++. It overlaps with RedGold's reroll and fresh-choice features, and both mods hook the same upgrade flow.
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/17318]Nexus 17318[/url]: makes cyberware upgrade stats non-random. This works against RedGold's rolls, growth and reroll features.
+[/list]
+
+Any other mod that rewrites [i]ModifierGroups.SimpleCyberwareModifiers / AdvancedCyberwareModifiers[/i] or wraps the ripperdoc upgrade popup ([i]RPGManager.GetCyberwareUpgradeData[/i], [i]RipperdocTokenPopup[/i]) may also overlap. If you find a conflict, please report it in Posts.
+
+[line]
+
+[size=5][b]Installation[/b][/size]
+
+[b]Close the game and back up your saves first[/b] ([i]%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077[/i]).
+
+[b]Vortex / Mod Organizer 2 / Nexus Mods App:[/b] install the zip with your mod manager and deploy.
+
+[b]Manual:[/b] extract the zip into your game folder (the one containing [i]bin[/i] and [i]r6[/i]). You should end up with:
+[code]
+r6\scripts\RedGoldCyberwareOverhaul\                                    (6 .reds files)
+bin\x64\plugins\cyber_engine_tweaks\mods\RedGoldCyberwareOverhaul\     (init.lua, README.md)
+[/code]
+
+Start the game. [i]Settings → Mods → RedGold Cyberware[/i] should appear.
+
+[size=5][b]Uninstallation[/b][/size]
+
+[list=1]
+[*]Optional: turn [b]Enable RedGold[/b] off, load your save and check your stats, to see exactly what goes away.
+[*]Remove the mod with your mod manager, or delete the two folders above. Also delete [i]settings.txt[/i] if the CET mod folder is left behind.
+[/list]
+
+[b]What happens to your save:[/b]
+[list]
+[*]The live bonuses are never written to your save, so they disappear right away.
+[*]Upgrades you already made keep the stat shard you picked. RedGold only ever installs the game's own shard items, so the save stays valid.
+[*]A stat that only RedGold's bigger pool could roll on that tier might display differently after uninstalling. This has not been tested.
+[/list]
+
+[line]
+
+[size=5][b]Settings explained[/b][/size]
+
+[b]General[/b]
+[list]
+[*][b]Enable RedGold[/b]: master switch.
+[*][b]Debug logging[/b] [i](off)[/i]: writes what RedGold applies to the CET console and to [i]RedGoldCyberwareOverhaul.log[/i]. Turn it on when you report a bug.
+[/list]
+
+[b]Stronger rolls & build scaling[/b]
+[list]
+[*][b]Random roll multiplier[/b] [i](x1–x5, default x3)[/i]: strength of rolled bonus stats. x3 is the intended balance.
+[*][b]Factory bonus strength[/b] [i](0–200%, default 100%)[/i]: strength of the fixed bonuses implants come with. It never goes below vanilla.
+[*][b]Attunement scaling[/b] [i](0–5% per point, default 2%)[/i]: each implant's bonuses grow by this much per point of its attuned attribute. For example, Tech 15 at 2% gives +30%.
+[/list]
+
+[b]Bigger stat pool[/b]
+[list]
+[*][b]Full stat pool at every tier[/b] [i](on)[/i]: any tier can roll any of the 36 bonus stats. Affects new rolls only.
+[*][b]Weight choices toward my build[/b] [i](on)[/i]: upgrade choice 2 favours your highest attribute, and choice 3 your second highest.
+[/list]
+
+[b]Fresh rolls & rerolls[/b]
+[list]
+[*][b]New choices every time[/b] [i](on)[/i]: upgrade choices re-roll each time you open the upgrade screen.
+[*][b]Paid reroll[/b] [i](on)[/i]: while an upgrade popup is open, press the reroll key to get new choices for eddies.
+[*][b]Reroll cost[/b] [i](0–50,000 €$, default 5,000)[/i].
+[*][b]Reroll key[/b] [i](R, T, G, F, Z or Off; default R; needs Codeware)[/i].
+[/list]
+
+[b]Upgrades[/b]
+[list]
+[*][b]Rolls keep growing[/b] [i](on)[/i]: when you keep your rolled stat on upgrade, it re-rolls upward and never goes lower.
+[*][b]Fixed-stat implants can switch to random stats[/b] [i](on)[/i]: upgrade choices for factory implants without the Chipware Connoisseur perk. Operating systems are excluded.
+[/list]
+
+[b]Value targets[/b] (one implant, before attunement; random shards assume a good roll at x3):
+[table]
+[tr][th]Stat type[/th][th]Epic (T4)[/th][th]Legendary (T5)[/th][/tr]
+[tr][td]Health[/td][td]about +19[/td][td]+23 to +25[/td][/tr]
+[tr][td]Armor[/td][td]about +13[/td][td]+16 to +18[/td][/tr]
+[tr][td]Crit Chance[/td][td]about +2.7%[/td][td]+3.3 to 3.6%[/td][/tr]
+[tr][td]Crit Damage[/td][td]about +8%[/td][td]+9.5 to 10.5%[/td][/tr]
+[tr][td]Damage % (melee, quickhack, explosion, elemental, DoT, headshot)[/td][td]about +6.6%[/td][td]+8 to 8.8%[/td][/tr]
+[tr][td]Ricochet, mitigation, crit vs electrocuted[/td][td]about +4%[/td][td]+4.8 to 5.3%[/td][/tr]
+[tr][td]Utility (reload, ADS, recoil, carry, visibility, RAM, regen, resistances)[/td][td]2.7× vanilla[/td][td]3 to 3.3× vanilla[/td][/tr]
+[/table]
+
+[line]
+
+[size=5][b]FAQ[/b][/size]
+
+[b]Q: The settings page says "No mods using NativeSettings installed" / RedGold is missing.[/b]
+A: Check that CET, RED4ext and redscript are installed. If redscript fails to compile, the game shows an error at startup; see [i]r6\logs\redscript_rCURRENT.log[/i]. With redscript 1.0.x, Codeware 1.21.6 currently fails to compile, so use redscript 0.5.x.
+
+[b]Q: Pressing R does nothing.[/b]
+A: The R key needs [url=https://www.nexusmods.com/cyberpunk2077/mods/7780]Codeware[/url]. Without Codeware, open the CET overlay → [i]Bindings[/i] and bind [b]Reroll upgrade choices[/b]. The CET hotkey works with or without Codeware. Also check that [b]Paid reroll[/b] is on, and that you have enough eddies.
+
+[b]Q: I play on a controller.[/b]
+A: There is no default controller button yet. Bind the CET hotkey to something you can reach.
+
+[b]Q: My character screen shows bigger numbers than the implant tooltip.[/b]
+A: Several implants can give the same stat, and they add up. A tooltip shows one implant's share.
+
+[b]Q: Values feel too strong / too weak.[/b]
+A: Use the three sliders. [b]Attunement scaling[/b] has the biggest effect on high-attribute builds. At 5% per point, a 20-point attribute doubles an implant's bonuses.
+
+[b]Q: Is it safe to add or remove mid-playthrough?[/b]
+A: Yes. The bonuses are applied live and are not saved. See [i]Uninstallation[/i] above for the one edge case.
+
+[b]Q: Does it change vanilla files?[/b]
+A: No. Everything is a script hook or an in-memory TweakDB change made at game start, and it is undone when you switch the feature off.
+
+[b]Q: How do I report a bug?[/b]
+A: Turn on [b]Debug logging[/b], reproduce the issue, quit, and attach [i]bin\x64\plugins\cyber_engine_tweaks\mods\RedGoldCyberwareOverhaul\RedGoldCyberwareOverhaul.log[/i] and [i]r6\logs\redscript_rCURRENT.log[/i] to a post.
+
+[line]
+
+[size=2]Source code (MIT): GitHub link coming soon. Thanks to the CET, RED4ext, redscript, Codeware and Native Settings UI teams for the frameworks this mod stands on.[/size]
