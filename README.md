@@ -1,5 +1,7 @@
 # RedGold Cyberware Overhaul — v1.2.1
 
+by **RedGoldLabs** · [Source on GitHub](https://github.com/RedGoldLabs/RedGold-Cyberware-Overhaul) · MIT License
+
 **PC only** (Steam / GOG / Epic). Mods like this cannot run on Xbox or PlayStation consoles. Keyboard and controller are both supported on PC.
 
 Makes cyberware bonus stats bigger, scale with your build, and actually change when you upgrade.
