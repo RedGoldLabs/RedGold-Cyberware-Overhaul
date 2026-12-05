@@ -1,5 +1,7 @@
 # RedGold Cyberware Overhaul — v1.2.0
 
+**PC only** (Steam / GOG / Epic). Mods like this cannot run on Xbox or PlayStation consoles. Keyboard and controller are both supported on PC.
+
 Makes cyberware bonus stats bigger, scale with your build, and actually change when you upgrade.
 Every feature can be switched or tuned in game: **Settings → Mods → RedGold Cyberware**.
 
@@ -18,7 +20,7 @@ perk you can swap it for a random shard rolled from a pool. Vanilla random value
 | **Bigger pool**: every tier can roll from the full 36-stat pool (crit, mitigation, elemental damage, ...) instead of the 10- or 22-stat pools | on/off | on | New rolls |
 | **Build weighting**: upgrade choice 2 favours stats for your highest attribute, choice 3 for your second highest | on/off | on | New rolls |
 | **New choices every time**: the upgrade choices re-roll each time you open the upgrade screen | on/off | on | Immediately |
-| **Paid reroll**: press **R** in the ripperdoc upgrade popup to reroll its choices for eddies | on/off, 0 – 50,000 €$, key R/T/G/F/Z/off | on, 5,000 €$, R | Immediately |
+| **Paid reroll**: press **R** (keyboard) or **Y / Triangle** (controller) in the ripperdoc upgrade popup to reroll its choices for eddies | on/off, 0 – 50,000 €$, key R/T/G/F/Z/off, button Y/R3/D-pad Up/D-pad Down/off | on, 5,000 €$, R, Y | Immediately |
 | **Rolls keep growing**: when you keep your random stat on upgrade, its value is re-rolled upward (never lower than vanilla) | on/off | on | Next upgrade |
 | **Fixed implants can switch**: implants with their factory bonus get upgrade choices even without Chipware Connoisseur (not operating systems) | on/off | on | Next upgrade |
 
@@ -46,7 +48,7 @@ Random rolls keep their spread: a weak roll lands lower and a perfect roll highe
 Notes:
 - Implant tooltips and the ripperdoc upgrade choices show the modded value of each bonus stat.
 - The 2.5 Glamdoc hand-cyberware customization is cosmetic and is not touched. RedGold uses the game's own stats-shard slot, which Glamdoc already copies when it swaps arm items, so the two work together.
-- Reroll: press **R** while an upgrade popup is open; the popup shows the key and cost below the current implant. The key can be changed in the settings (needs Codeware). The CET hotkey **Reroll upgrade choices** (CET overlay → Bindings) also works, with or without Codeware.
+- Reroll: press **R**, or **Y / Triangle** on a controller, while an upgrade popup is open. The popup hint shows the key for the input you are using, plus the cost. The key can be changed in the settings (needs Codeware). The CET hotkey **Reroll upgrade choices** (CET overlay → Bindings) also works, with or without Codeware.
 
 ## Requirements (what it was built and tested against)
 
@@ -95,7 +97,7 @@ What happens to your save:
 
 All versions were tested on Cyberpunk 2077 2.5 with the framework versions listed above.
 
-- **1.2.0**: Reroll works out of the box: press **R** in the upgrade popup (key selectable, needs Codeware; the CET hotkey still works). The current-implant card in the upgrade popup now shows modded values like the options. The reroll hint moved away from the Upgrade button.
+- **1.2.0**: Reroll works out of the box: press **R** on keyboard or **Y / Triangle** on a controller in the upgrade popup. Key and button are selectable; needs Codeware. The CET hotkey still works. The hint shows the controller button or the key, depending on the input you are using. The current-implant card in the upgrade popup now shows modded values like the options. The reroll hint moved away from the Upgrade button.
 
 - **1.1.1**: The reroll hint in the upgrade popup is plain text ("Reroll choices (5,000 €$): press your RedGold hotkey"); the "[INVALID INPUT]" icon is gone. Bonuses never drop below their vanilla value, including Factory strength at 0% and low-tier random rolls at x1.
 
@@ -110,7 +112,7 @@ All versions were tested on Cyberpunk 2077 2.5 with the framework versions liste
 
 ## Known issues
 
-- Controller players: there is no default controller button for reroll yet. Bind the CET hotkey instead.
+- None known for 1.2.0 yet.
 
 ## Troubleshooting
 

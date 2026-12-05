@@ -2,6 +2,7 @@
 [size=3][i]Cyberware bonus stats that are worth upgrading for.[/i][/size]
 
 [b]Version 1.2.0[/b] · Cyberpunk 2077 [b]2.5[/b] · Fully configurable in game ([i]Settings → Mods → RedGold Cyberware[/i])
+[b][color=#e74c3c]PC only[/color][/b] (Steam / GOG / Epic). It does [b]not[/b] work on Xbox or PlayStation consoles. On PC, [b]keyboard and controller[/b] are both supported.
 
 [line]
 
@@ -13,7 +14,7 @@ Every implant carries a hidden [i]stats shard[/i] that holds its bonus stats. In
 [*][b]Bonus values that matter.[/b] Every bonus stat is recalibrated by category, so a Legendary implant gives about [b]+23 Health[/b], [b]+3.3% crit chance[/b] or [b]+8% damage[/b] instead of +2.9 / +0.6% / +2%. Lower tiers get a smaller share, so every upgrade is a visible step up.
 [*][b]Your build matters.[/b] Each implant's bonuses grow with the attribute that implant is attuned to (Body, Reflexes, Tech, Intelligence or Cool).
 [*][b]More variety.[/b] Every tier can roll any of the 36 cyberware bonus stats, and upgrade choices lean toward your two highest attributes.
-[*][b]Fresh choices.[/b] Upgrade choices re-roll every time you open the upgrade screen, and you can pay eddies to reroll them on the spot (press [b]R[/b]).
+[*][b]Fresh choices.[/b] Upgrade choices re-roll every time you open the upgrade screen, and you can pay eddies to reroll them on the spot: press [b]R[/b] on keyboard or [b]Y / Triangle[/b] on a controller.
 [*][b]Rolls that keep growing.[/b] Keeping your rolled stat on upgrade re-rolls it upward, never lower.
 [*][b]Factory implants join in.[/b] Implants with fixed factory bonuses can switch to random stats without the Chipware Connoisseur perk.
 [*][b]Honest tooltips.[/b] Implant tooltips and ripperdoc upgrade choices show the real modded values.
@@ -31,7 +32,7 @@ Everything is applied live and can be tuned or switched off. RedGold never lower
 [*][url=https://www.nexusmods.com/cyberpunk2077/mods/2380]RED4ext[/url]
 [*][url=https://www.nexusmods.com/cyberpunk2077/mods/1511]redscript[/url]: use [b]0.5.x[/b] for now. redscript 1.0.x currently breaks Codeware 1.21.6, and that is not RedGold's fault.
 [*][url=https://www.nexusmods.com/cyberpunk2077/mods/3518]Native Settings UI[/url] [i](optional, recommended)[/i]: gives you the settings page. Without it, RedGold runs on its defaults.
-[*][url=https://www.nexusmods.com/cyberpunk2077/mods/7780]Codeware[/url] [i](optional, recommended)[/i]: enables the [b]R[/b] reroll key. Without it, reroll with a CET hotkey instead (see FAQ).
+[*][url=https://www.nexusmods.com/cyberpunk2077/mods/7780]Codeware[/url] [i](optional, recommended)[/i]: enables the [b]R[/b] key and [b]Y / Triangle[/b] controller button for rerolls. Without it, reroll with a CET hotkey instead (see FAQ).
 [/list]
 
 TweakXL and ArchiveXL are [b]not[/b] required.
@@ -117,9 +118,10 @@ Start the game. [i]Settings → Mods → RedGold Cyberware[/i] should appear.
 [b]Fresh rolls & rerolls[/b]
 [list]
 [*][b]New choices every time[/b] [i](on)[/i]: upgrade choices re-roll each time you open the upgrade screen.
-[*][b]Paid reroll[/b] [i](on)[/i]: while an upgrade popup is open, press the reroll key to get new choices for eddies.
+[*][b]Paid reroll[/b] [i](on)[/i]: while an upgrade popup is open, press the reroll key or button to get new choices for eddies. The popup hint shows the key on keyboard and the button on a controller.
 [*][b]Reroll cost[/b] [i](0–50,000 €$, default 5,000)[/i].
 [*][b]Reroll key[/b] [i](R, T, G, F, Z or Off; default R; needs Codeware)[/i].
+[*][b]Controller reroll button[/b] [i](Y / Triangle, R3, D-pad Up, D-pad Down or Off; default Y / Triangle; needs Codeware)[/i]. The upgrade popup itself uses A / Cross, B / Circle and D-pad left/right, so these buttons are free.
 [/list]
 
 [b]Upgrades[/b]
@@ -147,11 +149,14 @@ Start the game. [i]Settings → Mods → RedGold Cyberware[/i] should appear.
 [b]Q: The settings page says "No mods using NativeSettings installed" / RedGold is missing.[/b]
 A: Check that CET, RED4ext and redscript are installed. If redscript fails to compile, the game shows an error at startup; see [i]r6\logs\redscript_rCURRENT.log[/i]. With redscript 1.0.x, Codeware 1.21.6 currently fails to compile, so use redscript 0.5.x.
 
-[b]Q: Pressing R does nothing.[/b]
-A: The R key needs [url=https://www.nexusmods.com/cyberpunk2077/mods/7780]Codeware[/url]. Without Codeware, open the CET overlay → [i]Bindings[/i] and bind [b]Reroll upgrade choices[/b]. The CET hotkey works with or without Codeware. Also check that [b]Paid reroll[/b] is on, and that you have enough eddies.
+[b]Q: Pressing R (or Y / Triangle) does nothing.[/b]
+A: The reroll key and controller button need [url=https://www.nexusmods.com/cyberpunk2077/mods/7780]Codeware[/url]. Without Codeware, open the CET overlay → [i]Bindings[/i] and bind [b]Reroll upgrade choices[/b]. The CET hotkey works with or without Codeware. Also check that [b]Paid reroll[/b] is on, and that you have enough eddies.
 
 [b]Q: I play on a controller.[/b]
-A: There is no default controller button yet. Bind the CET hotkey to something you can reach.
+A: Supported. Press [b]Y / Triangle[/b] in the upgrade popup, or pick R3 / D-pad Up / D-pad Down in the settings. This needs Codeware.
+
+[b]Q: Does this work on Xbox / PlayStation?[/b]
+A: No. Console versions of Cyberpunk 2077 cannot load script mods like this one. It is PC only, but PC controllers are fully supported.
 
 [b]Q: My character screen shows bigger numbers than the implant tooltip.[/b]
 A: Several implants can give the same stat, and they add up. A tooltip shows one implant's share.

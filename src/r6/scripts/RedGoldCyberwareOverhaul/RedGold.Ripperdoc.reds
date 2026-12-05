@@ -228,6 +228,18 @@ private let m_redGoldRerollUsed: Bool;
 @addField(RipperdocTokenPopup)
 private let m_redGoldRerollButton: wref<inkWidget>;
 
+@addField(RipperdocTokenPopup)
+private let m_redGoldHint: wref<LabelInputDisplayController>;
+
+// Rewrites the hint for keyboard or controller ("press R" / "press Y / Triangle").
+@addMethod(RipperdocTokenPopup)
+public final func RedGoldRefreshHint(usingPad: Bool) -> Void {
+  let system: ref<RedGoldSystem> = RedGoldSystem.Get(this.GetPlayerControlledObject().GetGame());
+  if IsDefined(system) && IsDefined(this.m_redGoldHint) {
+    this.m_redGoldHint.RedGoldSetTextOnly(this.RedGoldRerollLabel(system.RerollCost()) + ": press " + system.RerollKeyText(usingPad));
+  };
+}
+
 // Keyboard/controller action for the reroll. v1.0.1 used drop_item, which never reaches this popup.
 // unequip_item is what the 2.5 Glamdoc screen uses for its own button hint.
 @addMethod(RipperdocTokenPopup)
@@ -404,7 +416,8 @@ private final func SetButtonHints() -> Void {
         parent.ReorderChild(widget, 0);
       };
       hint = widget.GetController() as LabelInputDisplayController;
-      keyText = system.RerollKeyText();
+      this.m_redGoldHint = hint;
+      keyText = system.RerollKeyText(system.UsingController());
       if IsDefined(hint) {
         hint.RedGoldSetTextOnly(this.RedGoldRerollLabel(system.RerollCost()) + ": press " + keyText);
       };

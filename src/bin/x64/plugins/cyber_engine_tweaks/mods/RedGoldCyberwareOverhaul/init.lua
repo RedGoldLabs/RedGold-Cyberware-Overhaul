@@ -21,6 +21,7 @@ local defaults = {
   paidReroll = true,         -- #5  reroll button in the upgrade popup
   rerollCost = 5000,         -- #5  eddies
   rerollKey = 1,             -- v1.2: index into REROLL_KEYS (1 = R)
+  padKey = 1,                -- v1.2: index into PAD_KEYS (1 = Y / Triangle)
   rollsKeepGrowing = true,   -- #6
   fixedCanSwitch = true,     -- #4 (partial) fixed-stat implants can switch to random stats
   debug = false,             -- print RedGold diagnostics to the CET console and RedGoldCyberwareOverhaul.log
@@ -29,6 +30,9 @@ local defaults = {
 -- Default reroll keys (needs Codeware). The CET hotkey "Reroll upgrade choices" always works too.
 local REROLL_KEYS = { "R", "T", "G", "F", "Z", "Off (CET hotkey only)" }
 local REROLL_KEY_CODES = { 82, 84, 71, 70, 90, 0 }
+-- Controller buttons the upgrade popup itself does not use (it uses A/Cross, B/Circle, D-pad left/right).
+local PAD_KEYS = { "Y / Triangle", "R3 (right stick click)", "D-pad Up", "D-pad Down", "Off" }
+local PAD_KEY_CODES = { 139, 147, 142, 143, 0 }
 
 local settings = {}
 for k, v in pairs(defaults) do settings[k] = v end
@@ -138,6 +142,7 @@ local function pushToScripts()
       settings.paidReroll,
       math.floor(settings.rerollCost),
       REROLL_KEY_CODES[settings.rerollKey] or 82,
+      PAD_KEY_CODES[settings.padKey] or 139,
       settings.rollsKeepGrowing,
       settings.fixedCanSwitch,
       settings.debug
@@ -212,6 +217,10 @@ local function buildSettingsPage()
     "Press this key while a ripperdoc upgrade popup is open to reroll its choices. Needs Codeware. The CET hotkey 'Reroll upgrade choices' (CET overlay > Bindings) works as well, with or without Codeware.",
     REROLL_KEYS, settings.rerollKey, defaults.rerollKey,
     function(v) changed("rerollKey", v) end)
+  ns.addSelectorString(root .. "/rerolls", "Controller reroll button",
+    "Press this controller button while a ripperdoc upgrade popup is open to reroll its choices. Needs Codeware. The popup hint shows the button when you are using a controller.",
+    PAD_KEYS, settings.padKey, defaults.padKey,
+    function(v) changed("padKey", v) end)
 
   ns.addSubcategory(root .. "/growth", "Upgrades")
   ns.addSwitch(root .. "/growth", "Rolls keep growing",

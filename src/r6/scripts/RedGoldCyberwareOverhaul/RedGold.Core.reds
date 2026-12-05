@@ -31,7 +31,8 @@ public class RedGoldSystem extends ScriptableSystem {
   private let m_seedOnOpen: Bool;
   private let m_paidReroll: Bool;
   private let m_rerollCost: Int32;
-  private let m_rerollKey: Int32;          // Windows key code (82 = R), 0 = no default key
+  private let m_rerollKey: Int32;          // keyboard key code (82 = R), 0 = no default key
+  private let m_padKey: Int32;             // controller button (EInputKey, 139 = Y/Triangle), 0 = off
   private let m_keyListener: ref<IScriptable>; // Codeware key listener (null without Codeware)
   private let m_rollsKeepGrowing: Bool;
   private let m_fixedCanSwitch: Bool;
@@ -58,6 +59,7 @@ public class RedGoldSystem extends ScriptableSystem {
     this.m_paidReroll = true;
     this.m_rerollCost = 5000;
     this.m_rerollKey = 82;
+    this.m_padKey = 139;
     this.m_keyListener = RedGoldCreateKeyListener(this);
     this.m_rollsKeepGrowing = true;
     this.m_fixedCanSwitch = true;
@@ -69,7 +71,7 @@ public class RedGoldSystem extends ScriptableSystem {
   }
 
   // Called from CET (init.lua) whenever a setting changes and when a save loads.
-  public final func ApplySettings(enabled: Bool, rollMultiplier: Float, attunementPercent: Float, factoryStrength: Float, buildWeighting: Bool, seedOnOpen: Bool, paidReroll: Bool, rerollCost: Int32, rerollKey: Int32, rollsKeepGrowing: Bool, fixedCanSwitch: Bool, debug: Bool) -> Void {
+  public final func ApplySettings(enabled: Bool, rollMultiplier: Float, attunementPercent: Float, factoryStrength: Float, buildWeighting: Bool, seedOnOpen: Bool, paidReroll: Bool, rerollCost: Int32, rerollKey: Int32, padKey: Int32, rollsKeepGrowing: Bool, fixedCanSwitch: Bool, debug: Bool) -> Void {
     this.m_enabled = enabled;
     this.m_rollMultiplier = ClampF(rollMultiplier, 1.0, 5.0);
     this.m_attunementPercent = ClampF(attunementPercent, 0.0, 5.0);
@@ -79,6 +81,7 @@ public class RedGoldSystem extends ScriptableSystem {
     this.m_paidReroll = paidReroll;
     this.m_rerollCost = Max(rerollCost, 0);
     this.m_rerollKey = Max(rerollKey, 0);
+    this.m_padKey = Max(padKey, 0);
     this.m_rollsKeepGrowing = rollsKeepGrowing;
     this.m_fixedCanSwitch = fixedCanSwitch;
     this.m_debug = debug;
@@ -86,7 +89,7 @@ public class RedGoldSystem extends ScriptableSystem {
       + " attunement=" + FloatToString(this.m_attunementPercent) + "% factory=" + FloatToString(this.m_factoryStrength) + "% weighting=" + BoolToString(buildWeighting)
       + " seedOnOpen=" + BoolToString(seedOnOpen) + " reroll=" + BoolToString(paidReroll) + " (" + IntToString(this.m_rerollCost) + ")"
       + " growth=" + BoolToString(rollsKeepGrowing) + " fixedSwitch=" + BoolToString(fixedCanSwitch)
-      + " key=" + IntToString(this.m_rerollKey) + " keyListener=" + BoolToString(IsDefined(this.m_keyListener))
+      + " key=" + IntToString(this.m_rerollKey) + " pad=" + IntToString(this.m_padKey) + " keyListener=" + BoolToString(IsDefined(this.m_keyListener))
       + " player=" + BoolToString(IsDefined(this.m_player)));
     this.Recalculate(true);
   }
@@ -98,13 +101,6 @@ public class RedGoldSystem extends ScriptableSystem {
   public final func RerollCost() -> Int32 { return this.m_rerollCost; }
   public final func RerollKeyCode() -> Int32 { return this.m_rerollKey; }
 
-  // Text for the popup hint, e.g. "R" (default key, needs Codeware) or the CET hotkey.
-  public final func RerollKeyText() -> String {
-    if IsDefined(this.m_keyListener) && this.m_rerollKey >= 65 && this.m_rerollKey <= 90 {
-      return StrChar(this.m_rerollKey);
-    };
-    return "your RedGold hotkey";
-  }
   public final func RollsKeepGrowing() -> Bool { return this.m_enabled && this.m_rollsKeepGrowing; }
   public final func FixedCanSwitch() -> Bool { return this.m_enabled && this.m_fixedCanSwitch; }
   public final func DebugEnabled() -> Bool { return this.m_debug; }
@@ -120,7 +116,52 @@ public class RedGoldSystem extends ScriptableSystem {
     };
   }
 
-  // Called by the CET hotkey "Reroll upgrade choices".
+  public final func PadKeyCode() -> Int32 { return this.m_padKey; }
+  public final func HasKeyListener() -> Bool { return IsDefined(this.m_keyListener); }
+
+  public final static func IsPadKey(code: Int32) -> Bool { return code >= 136 && code <= 155; }
+
+  public final static func PadButtonName(code: Int32) -> String {
+    switch code {
+      case 139: return "Y / Triangle";
+      case 147: return "R3";
+      case 142: return "D-pad Up";
+      case 143: return "D-pad Down";
+    };
+    return "the reroll button";
+  }
+
+  // True if the player last used a controller (the game tracks this itself).
+  public final func UsingController() -> Bool {
+    let player: ref<GameObject> = this.m_player;
+    if !IsDefined(player) {
+      player = GameInstance.GetPlayerSystem(this.GetGameInstance()).GetLocalPlayerMainGameObject();
+    };
+    return IsDefined(player) && player.PlayerLastUsedPad();
+  }
+
+  // Text for the popup hint: the controller button on a controller, the key on keyboard, else the CET hotkey.
+  public final func RerollKeyText(usingPad: Bool) -> String {
+    if IsDefined(this.m_keyListener) {
+      if usingPad && this.m_padKey > 0 {
+        return RedGoldSystem.PadButtonName(this.m_padKey);
+      };
+      if !usingPad && this.m_rerollKey >= 65 && this.m_rerollKey <= 90 {
+        return StrChar(this.m_rerollKey);
+      };
+    };
+    return "your RedGold hotkey";
+  }
+
+  // Key listener: refresh the popup hint when the input device changes.
+  public final func OnInputDevice(usingPad: Bool) -> Void {
+    if IsDefined(this.m_activePopup) {
+      this.m_activePopup.RedGoldRefreshHint(usingPad);
+    };
+  }
+
+  public final func PopupOpen() -> Bool { return IsDefined(this.m_activePopup); }
+
   public final func TriggerReroll() -> Bool {
     return this.TriggerRerollFrom("CET hotkey");
   }
