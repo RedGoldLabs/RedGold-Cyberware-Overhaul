@@ -1,4 +1,4 @@
-# RedGold Cyberware Overhaul — v1.2.0
+# RedGold Cyberware Overhaul — v1.2.1
 
 **PC only** (Steam / GOG / Epic). Mods like this cannot run on Xbox or PlayStation consoles. Keyboard and controller are both supported on PC.
 
@@ -80,7 +80,7 @@ Your settings are saved in `bin/x64/plugins/cyber_engine_tweaks/mods/RedGoldCybe
 
 ## Install
 
-Close the game and back up your saves first. Then drag `RedGold_Cyberware_Overhaul_v1.2.0.zip` into Vortex → Mods, enable it, and click Deploy.
+Close the game and back up your saves first. Then drag `RedGold_Cyberware_Overhaul_v1.2.1.zip` into Vortex → Mods, enable it, and click Deploy.
 
 ## Uninstall
 
@@ -97,7 +97,8 @@ What happens to your save:
 
 All versions were tested on Cyberpunk 2077 2.5 with the framework versions listed above.
 
-- **1.2.0**: Reroll works out of the box: press **R** on keyboard or **Y / Triangle** on a controller in the upgrade popup. Key and button are selectable; needs Codeware. The CET hotkey still works. The hint shows the controller button or the key, depending on the input you are using. The current-implant card in the upgrade popup now shows modded values like the options. The reroll hint moved away from the Upgrade button.
+- **1.2.1**: Fixed a script compile error in 1.2.0 (a true/false comparison the game's script compiler rejects). Every build is now checked with the same compiler the game uses.
+- **1.2.0** (withdrawn, failed to compile in game): Reroll works out of the box: press **R** on keyboard or **Y / Triangle** on a controller in the upgrade popup. Key and button are selectable; needs Codeware. The CET hotkey still works. The hint shows the controller button or the key, depending on the input you are using. The current-implant card in the upgrade popup now shows modded values like the options. The reroll hint moved away from the Upgrade button.
 
 - **1.1.1**: The reroll hint in the upgrade popup is plain text ("Reroll choices (5,000 €$): press your RedGold hotkey"); the "[INVALID INPUT]" icon is gone. Bonuses never drop below their vanilla value, including Factory strength at 0% and low-tier random rolls at x1.
 
@@ -112,7 +113,7 @@ All versions were tested on Cyberpunk 2077 2.5 with the framework versions liste
 
 ## Known issues
 
-- None known for 1.2.0 yet.
+- None known for 1.2.1 yet.
 
 ## Troubleshooting
 

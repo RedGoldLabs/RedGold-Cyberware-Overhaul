@@ -33,7 +33,7 @@ public class RedGoldKeyListener extends IScriptable {
     if released {
       system.Log("popup key (release): " + EnumValueToString("EInputKey", Cast<Int64>(code)));
     };
-    if isPad != this.m_lastWasPad {
+    if NotEquals(isPad, this.m_lastWasPad) {
       this.m_lastWasPad = isPad;
       system.OnInputDevice(isPad);
     };

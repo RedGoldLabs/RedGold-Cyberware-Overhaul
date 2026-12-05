@@ -6,7 +6,7 @@
 --    (TweakDB edit at runtime; nothing on disk is changed, vanilla is restored when off)
 
 local MOD = "RedGold Cyberware Overhaul"
-local VERSION = "1.2.0"
+local VERSION = "1.2.1"
 local SETTINGS_VERSION = 2 -- 2 = v1.1 defaults (x3 rolls, debug off)
 local SETTINGS_FILE = "settings.txt"
 
