@@ -64,6 +64,12 @@ Notes:
 
 TweakXL and ArchiveXL are **not** required.
 
+## Pairs well with
+
+- **[Perkware](https://www.nexusmods.com/cyberpunk2077/mods/29611)**: code-checked, no conflicts found (separate mod slots, no overlapping replaced methods). Not yet tested in-game together. Attunement bonuses from both mods stack on low-tier implants.
+- **The 2.5 Glamdoc hand-cyberware customization** (base game). It is cosmetic, and RedGold works alongside it.
+- **Mods that add new implants**, as long as those implants use the game's standard stats-shard slot: RedGold scales them automatically. Implants without a stats shard are left untouched.
+
 ## Files
 
 ```
