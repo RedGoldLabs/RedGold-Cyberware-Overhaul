@@ -2,7 +2,7 @@
 [size=3][i]Cyberware bonus stats that are worth upgrading for.[/i][/size]
 [size=3]by [b]RedGoldLabs[/b][/size]
 
-[b]Version 1.2.1[/b] · Cyberpunk 2077 [b]2.5[/b] · Fully configurable in game ([i]Settings → Mods → RedGold Cyberware[/i])
+[b]Version 1.2.2[/b] · Cyberpunk 2077 [b]2.5[/b] · Fully configurable in game ([i]Settings → Mods → RedGold Cyberware[/i])
 [b][color=#e74c3c]PC only[/color][/b] (Steam / GOG / Epic). It does [b]not[/b] work on Xbox or PlayStation consoles. On PC, [b]keyboard and controller[/b] are both supported.
 
 [line]
@@ -14,9 +14,9 @@ Every implant carries a hidden [i]stats shard[/i] that holds its bonus stats. In
 [list]
 [*][b]Bonus values that matter.[/b] Every bonus stat is recalibrated by category, so a Legendary implant gives about [b]+23 Health[/b], [b]+3.3% crit chance[/b] or [b]+8% damage[/b] instead of +2.9 / +0.6% / +2%. Lower tiers get a smaller share, so every upgrade is a visible step up.
 [*][b]Your build matters.[/b] Each implant's bonuses grow with the attribute that implant is attuned to (Body, Reflexes, Tech, Intelligence or Cool).
-[*][b]More variety.[/b] Every tier can roll any of the 36 cyberware bonus stats, and upgrade choices lean toward your two highest attributes.
+[*][b]Choices that fit your build.[/b] Upgrade choices lean toward your two highest attributes.
 [*][b]Fresh choices.[/b] Upgrade choices re-roll every time you open the upgrade screen, and you can pay eddies to reroll them on the spot: press [b]R[/b] on keyboard or [b]Y / Triangle[/b] on a controller.
-[*][b]Rolls that keep growing.[/b] Keeping your rolled stat on upgrade re-rolls it upward, never lower.
+[*][b]Rolls that keep growing.[/b] Upgrade choice 1 keeps your exact roll and can be a stronger copy of it, never lower.
 [*][b]Factory implants join in.[/b] Implants with fixed factory bonuses can switch to random stats without the Chipware Connoisseur perk.
 [*][b]Honest tooltips.[/b] Implant tooltips and ripperdoc upgrade choices show the real modded values.
 [*][b]Bug fix included.[/b] Some implant bonuses never reach your character in vanilla. Stealth Hit Damage is the known case. RedGold detects this and applies them.
@@ -90,7 +90,7 @@ Start the game. [i]Settings → Mods → RedGold Cyberware[/i] should appear.
 [list]
 [*]The live bonuses are never written to your save, so they disappear right away.
 [*]Upgrades you already made keep the stat shard you picked. RedGold only ever installs the game's own shard items, so the save stays valid.
-[*]A stat that only RedGold's bigger pool could roll on that tier might display differently after uninstalling. This has not been tested.
+[*]If you played with 1.2.1 or older: random stats rolled while RedGold was installed may change after updating or uninstalling, because those versions edited the game's random-stat pools. 1.2.2 no longer does.
 [/list]
 
 [line]
@@ -110,9 +110,8 @@ Start the game. [i]Settings → Mods → RedGold Cyberware[/i] should appear.
 [*][b]Attunement scaling[/b] [i](0–5% per point, default 2%)[/i]: each implant's bonuses grow by this much per point of its attuned attribute. For example, Tech 15 at 2% gives +30%.
 [/list]
 
-[b]Bigger stat pool[/b]
+[b]Upgrade choices[/b]
 [list]
-[*][b]Full stat pool at every tier[/b] [i](on)[/i]: any tier can roll any of the 36 bonus stats. Affects new rolls only.
 [*][b]Weight choices toward my build[/b] [i](on)[/i]: upgrade choice 2 favours your highest attribute, and choice 3 your second highest.
 [/list]
 
@@ -127,7 +126,7 @@ Start the game. [i]Settings → Mods → RedGold Cyberware[/i] should appear.
 
 [b]Upgrades[/b]
 [list]
-[*][b]Rolls keep growing[/b] [i](on)[/i]: when you keep your rolled stat on upgrade, it re-rolls upward and never goes lower.
+[*][b]Rolls keep growing[/b] [i](on)[/i]: choice 1 keeps your exact roll (same stats, never lower) and can be a stronger copy of it. It stays the same on every reroll.
 [*][b]Fixed-stat implants can switch to random stats[/b] [i](on)[/i]: upgrade choices for factory implants without the Chipware Connoisseur perk. Operating systems are excluded.
 [/list]
 
@@ -169,7 +168,7 @@ A: Use the three sliders. [b]Attunement scaling[/b] has the biggest effect on hi
 A: Yes. The bonuses are applied live and are not saved. See [i]Uninstallation[/i] above for the one edge case.
 
 [b]Q: Does it change vanilla files?[/b]
-A: No. Everything is a script hook or an in-memory TweakDB change made at game start, and it is undone when you switch the feature off.
+A: No. Everything is a script hook. Since 1.2.2 RedGold makes no TweakDB changes either.
 
 [b]Q: How do I report a bug?[/b]
 A: Turn on [b]Debug logging[/b], reproduce the issue, quit, and attach [i]bin\x64\plugins\cyber_engine_tweaks\mods\RedGoldCyberwareOverhaul\RedGoldCyberwareOverhaul.log[/i] and [i]r6\logs\redscript_rCURRENT.log[/i] to a post.

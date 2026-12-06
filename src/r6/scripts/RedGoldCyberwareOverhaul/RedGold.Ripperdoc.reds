@@ -2,7 +2,7 @@
 //  #3 build weighting   : options 2/3 favour stats that fit your two highest attributes
 //  #5 fresh rolls       : the roll seed advances every time the upgrade screen opens
 //  #5 paid reroll       : a button in the upgrade popup re-rolls the choices for eddies
-//  #6 rolls keep growing: the kept stat (option 1) is re-rolled upward on upgrade
+//  #6 rolls keep growing: option 1 may be a stronger copy of the SAME roll (same stats, never lower, same on every reroll)
 //  #4 (partial)         : implants with a fixed stats shard may switch to a random stat
 //
 // All choices are still the game's own stats-shard items in AttachmentSlots.StatsShardSlot,
@@ -32,38 +32,74 @@ public abstract class RedGoldUpgrade {
     inventoryItem = UIInventoryItem.Make(owner, useSide ? side : main, inventorySystem.GetInventoryItemsManager());
   }
 
-  // #6: find a seed that keeps the current stat with the highest value, and use it for option 1.
-  public final static func GrowKeptStat(owner: ref<GameObject>, data: ref<RipperdocTokenPopupData>, current: wref<gameItemData>, upgradeRecord: ref<Item_Record>, shardRecord: TweakDBID, seed: Uint32, useSide: Bool, inventorySystem: wref<UIInventoryScriptableSystem>) -> Void {
-    let keptStat: gamedataStatType;
-    let ignoredValue: Float;
-    let bestValue: Float;
-    let candStat: gamedataStatType;
-    let candValue: Float;
+  // #6: option 1 ("keep current roll") may be replaced by a stronger copy of the same roll.
+  // Rules (v1.2.2): the candidate must have exactly the same bonus stats as the current shard, and every
+  // value must be >= both the current value and vanilla option 1. Candidates are seeded from the current
+  // shard itself, not from the upgrade seed, so option 1 is the same on every open and every reroll.
+  public final static func GrowKeptStat(owner: ref<GameObject>, data: ref<RipperdocTokenPopupData>, current: wref<gameItemData>, upgradeRecord: ref<Item_Record>, shardRecord: TweakDBID, useSide: Bool, inventorySystem: wref<UIInventoryScriptableSystem>) -> Void {
+    let system: ref<RedGoldSystem> = RedGoldSystem.Get(owner.GetGame());
+    let currentShard: InnerItemData;
+    let keptStats: array<gamedataStatType>;
+    let keptValues: array<Float>;
+    let baseStats: array<gamedataStatType>;
+    let baseValues: array<Float>;
+    let candStats: array<gamedataStatType>;
+    let candValues: array<Float>;
+    let floors: array<Float>;
+    let referenceID: ItemID;
+    let bestScore: Float = 0.0;
+    let score: Float;
+    let ok: Bool;
     let bestOffset: Int32 = -1;
     let main: ref<gameItemData>;
     let side: ref<gameItemData>;
     let invItem: ref<UIInventoryItem>;
     let i: Int32;
-    if !RedGoldData.GetPrimaryStat(current, keptStat, ignoredValue) {
+    let k: Int32;
+    if !RedGoldData.GetShard(current, currentShard) || !RedGoldData.ShardSignature(current, keptStats, keptValues) {
       return;
     };
-    // Baseline: what vanilla option 1 would give at the new tier.
-    if !RedGoldData.GetPrimaryStat(data.option1GameItemData, candStat, bestValue) || NotEquals(candStat, keptStat) {
-      bestValue = 0.0;
+    // Vanilla option 1 is a copy of the current shard (same record, same seed). If it does not match, leave it alone.
+    if !RedGoldData.ShardSignature(data.option1GameItemData, baseStats, baseValues) || !RedGoldData.SameStats(keptStats, baseStats) {
+      system.Log("  choice 1: vanilla copy (" + RedGoldData.SignatureText(baseStats, baseValues) + ") differs from the current shard ("
+        + RedGoldData.SignatureText(keptStats, keptValues) + "), kept as vanilla");
+      return;
     };
+    k = 0;
+    while k < ArraySize(keptStats) {
+      ArrayPush(floors, MaxF(AbsF(keptValues[k]), AbsF(baseValues[k])));
+      bestScore += AbsF(baseValues[k]) / MaxF(floors[k], 0.0001);
+      k += 1;
+    };
+    referenceID = InnerItemData.GetItemID(currentShard);
     i = 0;
     while i < RedGoldUpgrade.GrowthBudget() {
-      RedGoldUpgrade.BuildOption(owner, upgradeRecord, ItemID.CreateFromSeedWithOffset(shardRecord, seed, 100 + i), false, inventorySystem, main, side, invItem);
-      if RedGoldData.GetPrimaryStat(main, candStat, candValue) && Equals(candStat, keptStat) && candValue > bestValue + 0.00001 {
-        bestValue = candValue;
-        bestOffset = 100 + i;
+      RedGoldUpgrade.BuildOption(owner, upgradeRecord, ItemID.DuplicateRandomSeedWithOffset(referenceID, shardRecord, 100 + i), false, inventorySystem, main, side, invItem);
+      if RedGoldData.ShardSignature(main, candStats, candValues) && RedGoldData.SameStats(keptStats, candStats) {
+        ok = true;
+        score = 0.0;
+        k = 0;
+        while k < ArraySize(candStats) {
+          if AbsF(candValues[k]) < floors[k] - 0.00001 {
+            ok = false;
+          };
+          score += AbsF(candValues[k]) / MaxF(floors[k], 0.0001);
+          k += 1;
+        };
+        if ok && score > bestScore + 0.00001 {
+          bestScore = score;
+          bestOffset = 100 + i;
+        };
       };
       i += 1;
     };
     if bestOffset < 0 {
+      system.Log("  choice 1: vanilla copy kept (" + RedGoldData.SignatureText(baseStats, baseValues) + ")");
       return;
     };
-    RedGoldUpgrade.BuildOption(owner, upgradeRecord, ItemID.CreateFromSeedWithOffset(shardRecord, seed, bestOffset), useSide, inventorySystem, main, side, invItem);
+    RedGoldUpgrade.BuildOption(owner, upgradeRecord, ItemID.DuplicateRandomSeedWithOffset(referenceID, shardRecord, bestOffset), useSide, inventorySystem, main, side, invItem);
+    RedGoldData.ShardSignature(main, candStats, candValues);
+    system.Log("  choice 1: grown copy (" + RedGoldData.SignatureText(candStats, candValues) + "), was " + RedGoldData.SignatureText(keptStats, keptValues));
     data.option1GameItemData = main;
     data.option1SideItemData = side;
     data.option1InventoryItem = invItem;
@@ -174,7 +210,7 @@ public final static func GetCyberwareUpgradeData(owner: ref<GameObject>, itemDat
   useSide = IsDefined(data.option1SideItemData);
   if system.RollsKeepGrowing() && RedGoldData.GetShard(itemData.GetItemData(), currentShard)
       && RedGoldData.IsRandomShard(ItemID.GetTDBID(InnerItemData.GetItemID(currentShard))) {
-    RedGoldUpgrade.GrowKeptStat(owner, data, itemData.GetItemData(), upgradeItemRecord, shardRecord, seed, useSide, inventorySystem);
+    RedGoldUpgrade.GrowKeptStat(owner, data, itemData.GetItemData(), upgradeItemRecord, shardRecord, useSide, inventorySystem);
   };
   if system.BuildWeighting() && useMultichoice {
     RedGoldUpgrade.WeightOptions(owner, data, upgradeItemRecord, shardRecord, seed, useSide, inventorySystem);

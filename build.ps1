@@ -4,7 +4,7 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $root = $PSScriptRoot
-$version = '1.2.1'
+$version = '1.2.2'
 $name = "RedGold_Cyberware_Overhaul_v$version.zip"
 $zip = Join-Path $root "dist\$name"
 $readmeTarget = 'bin/x64/plugins/cyber_engine_tweaks/mods/RedGoldCyberwareOverhaul/README.md'

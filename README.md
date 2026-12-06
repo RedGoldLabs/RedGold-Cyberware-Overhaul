@@ -1,4 +1,4 @@
-# RedGold Cyberware Overhaul — v1.2.1
+# RedGold Cyberware Overhaul — v1.2.2
 
 by **RedGoldLabs** · [Source on GitHub](https://github.com/RedGoldLabs/RedGold-Cyberware-Overhaul) · MIT License
 
@@ -19,11 +19,10 @@ perk you can swap it for a random shard rolled from a pool. Vanilla random value
 | **Stronger rolls**: strength of random (rolled) bonus stats; x3 = the RedGold calibration below | x1 – x5 | x3 | Live, including rolls you already have |
 | **Factory bonus strength**: strength of the fixed bonus stats implants come with; 100% = the calibration below | 0 – 200 % (never below vanilla) | 100 % | Live |
 | **Attunement scaling**: each implant's bonus stats grow by N% per point of the attribute *that implant* is attuned to (Body, Reflexes, Tech, Intelligence or Cool) | 0 – 5 % | 2 % | Live; follows your attribute points |
-| **Bigger pool**: every tier can roll from the full 36-stat pool (crit, mitigation, elemental damage, ...) instead of the 10- or 22-stat pools | on/off | on | New rolls |
 | **Build weighting**: upgrade choice 2 favours stats for your highest attribute, choice 3 for your second highest | on/off | on | New rolls |
 | **New choices every time**: the upgrade choices re-roll each time you open the upgrade screen | on/off | on | Immediately |
 | **Paid reroll**: press **R** (keyboard) or **Y / Triangle** (controller) in the ripperdoc upgrade popup to reroll its choices for eddies | on/off, 0 – 50,000 €$, key R/T/G/F/Z/off, button Y/R3/D-pad Up/D-pad Down/off | on, 5,000 €$, R, Y | Immediately |
-| **Rolls keep growing**: when you keep your random stat on upgrade, its value is re-rolled upward (never lower than vanilla) | on/off | on | Next upgrade |
+| **Rolls keep growing**: upgrade choice 1 keeps your exact roll (same stats, never lower) and can be a stronger copy of it. It stays the same on every reroll | on/off | on | Next upgrade |
 | **Fixed implants can switch**: implants with their factory bonus get upgrade choices even without Chipware Connoisseur (not operating systems) | on/off | on | Next upgrade |
 
 ### Value calibration (v1.1)
@@ -74,15 +73,15 @@ r6/scripts/RedGoldCyberwareOverhaul/RedGold.Calibration.reds value calibration (
 r6/scripts/RedGoldCyberwareOverhaul/RedGold.Tooltips.reds    tooltips and upgrade choices show modded values
 r6/scripts/RedGoldCyberwareOverhaul/RedGold.Input.reds       default reroll key (uses Codeware when installed)
 r6/scripts/RedGoldCyberwareOverhaul/RedGold.Ripperdoc.reds  upgrade hooks (#3 weighting, #4 partial, #5, #6)
-bin/x64/plugins/cyber_engine_tweaks/mods/RedGoldCyberwareOverhaul/init.lua   settings page and #3 pool
+bin/x64/plugins/cyber_engine_tweaks/mods/RedGoldCyberwareOverhaul/init.lua   settings page
 ```
 
-No vanilla game file is edited. The pool change is made in memory at game start and undone when you switch it off.
+No vanilla game file is edited, and since 1.2.2 RedGold makes no TweakDB changes at all.
 Your settings are saved in `bin/x64/plugins/cyber_engine_tweaks/mods/RedGoldCyberwareOverhaul/settings.txt`.
 
 ## Install
 
-Close the game and back up your saves first. Then drag `RedGold_Cyberware_Overhaul_v1.2.1.zip` into Vortex → Mods, enable it, and click Deploy.
+Close the game and back up your saves first. Then drag `RedGold_Cyberware_Overhaul_v1.2.2.zip` into Vortex → Mods, enable it, and click Deploy.
 
 ## Uninstall
 
@@ -93,12 +92,16 @@ Close the game and back up your saves first. Then drag `RedGold_Cyberware_Overha
 What happens to your save:
 - The live bonuses (stronger rolls, attunement scaling) are never written to the save, so they disappear right away.
 - Upgrades you made keep the stat shard you picked. RedGold only ever installs the game's own shard items, so the save stays valid.
-- If you rolled a stat that is only possible with **Bigger pool**, the game might show a different stat on that implant after uninstalling. This has not been tested yet.
+- If you used 1.2.1 or older: random stats rolled while RedGold was installed may change when you update or uninstall, because those versions edited the game's random-stat pools (see 1.2.2 in the changelog).
 
 ## Changelog
 
 All versions were tested on Cyberpunk 2077 2.5 with the framework versions listed above.
 
+- **1.2.2**: Fixed two bugs reported on Nexus.
+  - Removed the **Bigger pool** option. It rewrote the game's shared random-stat pools in memory, and the game reads every random stats shard against those pools, so implants rolled before RedGold was installed could change stats or lose them.
+  - Upgrade choice 1 ("keep current roll") is now always the same roll. It has the same stats as your current shard and never a lower value, and it stays the same when you reopen the screen or reroll.
+  - With **Rolls keep growing**, choice 1 can still be a stronger copy of your roll, but only if every stat matches.
 - **1.2.1**: Fixed a script compile error in 1.2.0 (a true/false comparison the game's script compiler rejects). Every build is now checked with the same compiler the game uses.
 - **1.2.0** (withdrawn, failed to compile in game): Reroll works out of the box: press **R** on keyboard or **Y / Triangle** on a controller in the upgrade popup. Key and button are selectable; needs Codeware. The CET hotkey still works. The hint shows the controller button or the key, depending on the input you are using. The current-implant card in the upgrade popup now shows modded values like the options. The reroll hint moved away from the Upgrade button.
 
@@ -115,7 +118,7 @@ All versions were tested on Cyberpunk 2077 2.5 with the framework versions liste
 
 ## Known issues
 
-- None known for 1.2.1 yet.
+- Saves played with 1.2.1 or older: see the 1.2.2 changelog. Random stats rolled while the old pool option was on may look different after updating.
 
 ## Troubleshooting
 

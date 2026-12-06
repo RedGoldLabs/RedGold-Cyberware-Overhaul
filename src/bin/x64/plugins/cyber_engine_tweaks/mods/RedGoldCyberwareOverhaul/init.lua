@@ -2,12 +2,13 @@
 --  * Settings page (Native Settings UI): Settings > Mods > RedGold Cyberware
 --  * Saves settings to settings.txt in this folder
 --  * Pushes settings to the redscript RedGoldSystem
---  * #3 "bigger pool": every random-roll tier draws from the full 36-stat pool
---    (TweakDB edit at runtime; nothing on disk is changed, vanilla is restored when off)
+--  * Never edits TweakDB. (v1.0-1.2.1 rewrote the vanilla random-stat pools at runtime. The game
+--    resolves every random stats shard against those pools, so the rewrite changed implants the
+--    player already owned. Removed in 1.2.2.)
 
 local MOD = "RedGold Cyberware Overhaul"
-local VERSION = "1.2.1"
-local SETTINGS_VERSION = 2 -- 2 = v1.1 defaults (x3 rolls, debug off)
+local VERSION = "1.2.2"
+local SETTINGS_VERSION = 3 -- 2 = v1.1 defaults (x3 rolls, debug off); 3 = v1.2.2 (pool rewrite removed)
 local SETTINGS_FILE = "settings.txt"
 
 local defaults = {
@@ -15,7 +16,6 @@ local defaults = {
   rollMultiplier = 3.0,      -- #1  x1 .. x5 (random shards)
   attunementPercent = 2.0,   -- #2  0 .. 5 % per attribute point
   factoryStrength = 100,     -- v1.1: 0 .. 200 % strength of factory (fixed) shard bonuses
-  expandPool = true,         -- #3  full 36-stat pool for every tier
   buildWeighting = true,     -- #3  options favour your top attributes
   seedOnOpen = true,         -- #5  fresh rolls each time the upgrade screen opens
   paidReroll = true,         -- #5  reroll button in the upgrade popup
@@ -36,12 +36,6 @@ local PAD_KEY_CODES = { 139, 147, 142, 143, 0 }
 
 local settings = {}
 for k, v in pairs(defaults) do settings[k] = v end
-
-local POOL_SIMPLE = "ModifierGroups.SimpleCyberwareModifiers.statModifiers"
-local POOL_ADVANCED = "ModifierGroups.AdvancedCyberwareModifiers.statModifiers"
-local POOL_FULL = "ModifierGroups.SpecializedCyberwareModifiers.statModifiers"
-local vanillaPools = nil
-local poolsExpanded = false
 
 local function log(msg)
   print("[RedGold] " .. msg)
@@ -76,6 +70,9 @@ local function migrateSettings(fileVersion)
     settings.debug = defaults.debug
     log("settings migrated to v1.1 defaults (roll multiplier x3, debug logging off)")
   end
+  if fileVersion < 3 then
+    log("1.2.2: the 'Full stat pool at every tier' option was removed. It edited the game's shared random-stat pools, which changed implants you already owned. The game now uses its own pools again.")
+  end
 end
 
 local function saveSettings()
@@ -87,34 +84,6 @@ local function saveSettings()
   f:write("settingsVersion=" .. SETTINGS_VERSION .. string.char(10))
   for _, k in ipairs(keys) do f:write(k .. "=" .. tostring(settings[k]) .. "\n") end
   f:close()
-end
-
--- ---- #3 pool expansion ------------------------------------------------------
-
-local function applyPools()
-  local want = settings.enabled and settings.expandPool
-  if want == poolsExpanded then return end
-  local ok, err = pcall(function()
-    if not vanillaPools then
-      vanillaPools = { simple = TweakDB:GetFlat(POOL_SIMPLE), advanced = TweakDB:GetFlat(POOL_ADVANCED) }
-    end
-    if want then
-      local full = TweakDB:GetFlat(POOL_FULL)
-      TweakDB:SetFlat(POOL_SIMPLE, full)
-      TweakDB:SetFlat(POOL_ADVANCED, full)
-    else
-      TweakDB:SetFlat(POOL_SIMPLE, vanillaPools.simple)
-      TweakDB:SetFlat(POOL_ADVANCED, vanillaPools.advanced)
-    end
-    TweakDB:Update("ModifierGroups.SimpleCyberwareModifiers")
-    TweakDB:Update("ModifierGroups.AdvancedCyberwareModifiers")
-  end)
-  if ok then
-    poolsExpanded = want
-    log("stat pools " .. (want and "expanded to 36 stats" or "restored to vanilla"))
-  else
-    log("pool update failed: " .. tostring(err))
-  end
 end
 
 -- ---- push settings to redscript ----------------------------------------------
@@ -157,7 +126,6 @@ end
 local function changed(key, value)
   settings[key] = value
   saveSettings()
-  applyPools()
   pushToScripts()
 end
 
@@ -194,10 +162,7 @@ local function buildSettingsPage()
     0.0, 5.0, 0.25, "%.2f%%", settings.attunementPercent, defaults.attunementPercent,
     function(v) changed("attunementPercent", v) end)
 
-  ns.addSubcategory(root .. "/pool", "Bigger stat pool")
-  ns.addSwitch(root .. "/pool", "Full stat pool at every tier",
-    "Every tier can roll any of the 36 cyberware bonus stats (crit, mitigation, elemental damage...). Affects new rolls only.",
-    settings.expandPool, defaults.expandPool, function(v) changed("expandPool", v) end)
+  ns.addSubcategory(root .. "/pool", "Upgrade choices")
   ns.addSwitch(root .. "/pool", "Weight choices toward my build",
     "Upgrade choice 2 favours stats for your highest attribute, choice 3 your second highest.",
     settings.buildWeighting, defaults.buildWeighting, function(v) changed("buildWeighting", v) end)
@@ -224,7 +189,7 @@ local function buildSettingsPage()
 
   ns.addSubcategory(root .. "/growth", "Upgrades")
   ns.addSwitch(root .. "/growth", "Rolls keep growing",
-    "When you keep your random stat on upgrade, its value is re-rolled upward (never lower than vanilla).",
+    "Upgrade choice 1 keeps your exact roll: same stats, never lower. With this on it can be a stronger copy of that roll, and it stays the same on every reroll.",
     settings.rollsKeepGrowing, defaults.rollsKeepGrowing, function(v) changed("rollsKeepGrowing", v) end)
   ns.addSwitch(root .. "/growth", "Fixed-stat implants can switch to random stats",
     "Implants that still have their factory bonus get upgrade choices without the Chipware Connoisseur perk.",
@@ -277,8 +242,7 @@ end)
 registerForEvent("onInit", function()
   local fileVersion = loadSettings()
   if fileVersion then migrateSettings(fileVersion) end
-  saveSettings() -- writes a complete file on first run
-  applyPools()
+  saveSettings() -- writes a complete file on first run (drops removed keys such as expandPool)
   buildSettingsPage()
   Observe("PlayerPuppet", "OnGameAttached", function()
     pushToScripts()

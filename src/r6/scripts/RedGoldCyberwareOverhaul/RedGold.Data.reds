@@ -116,6 +116,57 @@ public abstract class RedGoldData {
     return !RedGoldData.IsRandomShard(ItemID.GetTDBID(InnerItemData.GetItemID(shard)));
   }
 
+  // Every non-zero bonus stat of an implant's stats shard, in ShardStats() order.
+  public final static func ShardSignature(itemData: wref<gameItemData>, out stats: array<gamedataStatType>, out values: array<Float>) -> Bool {
+    let shard: InnerItemData;
+    let all: array<gamedataStatType>;
+    let v: Float;
+    let i: Int32;
+    ArrayClear(stats);
+    ArrayClear(values);
+    if !RedGoldData.GetShard(itemData, shard) {
+      return false;
+    };
+    all = RedGoldData.ShardStats();
+    i = 0;
+    while i < ArraySize(all) {
+      v = RedGoldData.GetShardStatValue(shard, all[i]);
+      if AbsF(v) > 0.0001 {
+        ArrayPush(stats, all[i]);
+        ArrayPush(values, v);
+      };
+      i += 1;
+    };
+    return ArraySize(stats) > 0;
+  }
+
+  public final static func SameStats(a: array<gamedataStatType>, b: array<gamedataStatType>) -> Bool {
+    let i: Int32 = 0;
+    if ArraySize(a) != ArraySize(b) {
+      return false;
+    };
+    while i < ArraySize(a) {
+      if NotEquals(a[i], b[i]) {
+        return false;
+      };
+      i += 1;
+    };
+    return true;
+  }
+
+  public final static func SignatureText(stats: array<gamedataStatType>, values: array<Float>) -> String {
+    let text: String = "";
+    let i: Int32 = 0;
+    while i < ArraySize(stats) {
+      if i > 0 {
+        text += ", ";
+      };
+      text += RedGoldData.StatName(stats[i]) + " " + FloatToString(values[i]);
+      i += 1;
+    };
+    return text;
+  }
+
   // First shard stat with a non-zero value, in ShardStats() order.
   public final static func GetPrimaryStat(itemData: wref<gameItemData>, out stat: gamedataStatType, out value: Float) -> Bool {
     let shard: InnerItemData;
